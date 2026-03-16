@@ -1,0 +1,30 @@
+
+
+sudo nano /usr/local/bin/fix-audio.sh
+
+sudo chmod +x /usr/local/bin/fix-audio.sh
+
+=================
+SERVICE 
+==========
+
+sudo nano /etc/systemd/system/fix-audio.service
+
+[Unit]
+Description=Fix Audio Volume and Output
+After=sound.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/fix-audio.sh
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target
+
+sudo systemctl daemon-reload
+sudo systemctl enable fix-audio.service
+
+sudo systemctl start fix-audio.service
+
+systemctl status fix-audio.service
